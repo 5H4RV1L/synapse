@@ -1,0 +1,54 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body class="dark">
+    <div class="site-header">
+        Social Network
+    </div>
+    
+    <div class="login-container">
+        <div class="login-card">
+            <h1>Login</h1>
+
+            <form method="post">
+                {% csrf_token %}
+
+                <label>Username</label>
+                {{ form.username }}
+
+                <label>Password</label>
+                <div style="position:relative;">
+                    {{ form.password }}
+                    <span onclick="togglePassword('id_password')"
+                          style="position:absolute; right:10px; top:8px; cursor:pointer; color:black;">
+                        👁
+                    </span>
+                </div>
+            
+                <br><br>
+                <button type="submit">Login</button>
+            </form>
+            
+            <p>Don't have an account?</p>
+            <a href="{% url 'signup' %}" class="btn-signup">Create Account</a>
+        </div>
+    </div>
+    <script>
+        function togglePassword(fieldId) {
+            const input = document.getElementById(fieldId);
+            if (input.type === "password") {
+                input.type = "text";
+            } else {
+                input.type = "password";
+            }
+        }
+    </script>
+</body>
+</html>
